@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showcase | Rain Client</title>
+  <meta name="description" content="Real screenshots of Rain Client in Minecraft 1.21.11: the menu, the HUD, skies, cosmetics, skins and capes, knives, cars and emotes.">
+  <meta name="theme-color" content="#0B0A0F">
+  <meta property="og:title" content="Rain Client showcase">
+  <meta property="og:image" content="assets/img/ui-panel.jpg">
+  <link rel="icon" type="image/png" href="assets/img/icon.png">
+  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    #nl-badge-frame { display: none !important; }
+    :root {
+      --bg: #0B0A0F; --panel: #131119; --panel-2: #18151F;
+      --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.13);
+      --text: #F3EEF6; --muted: #A69FB2; --dim: #7A7386;
+      --pink: #FFB7D7; --pink-2: #FFDAEB; --pink-3: #F291C6;
+      --pink-a: rgba(255, 183, 215, 0.10); --pink-b: rgba(255, 183, 215, 0.32);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+      --side: 236px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    ul, ol { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    ::selection { background: var(--pink); color: #2a1220; }
+    :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--pink); color: #2a1220; font-weight: 600; transition: top .2s; }
+    .skip:focus { top: 12px; }
+
+    /* ---------- the old Rain backdrop: the photo you pick, blurred behind everything, with pink rain on top ---------- */
+    #world { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(80% 60% at 50% 70%, #24121f, var(--bg)); }
+    #world img { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; opacity: 0; filter: blur(16px) saturate(1.15) brightness(.7); transition: opacity 1.4s var(--ease); }
+    #world img.on { opacity: 1; animation: drift 28s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+    .shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 55% 35%, rgba(11,10,15,.18) 0%, rgba(11,10,15,.78) 78%), linear-gradient(180deg, rgba(11,10,15,.5) 0%, rgba(11,10,15,.12) 40%, rgba(11,10,15,.8) 100%); }
+    #rain { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
+
+    /* ---------- sidebar (shared with every page) ---------- */
+    .side { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); z-index: 40; display: flex; flex-direction: column; padding: 18px 14px 16px; background: #110F16; border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: none; }
+    /* the Rain Client wordmark: the RAIN logo and CLIENT at the same letter height and slant */
+    .wm { display: inline-flex; align-items: center; line-height: 1; white-space: nowrap; --h: 24px; }
+    .wm img { flex: none; width: auto; max-width: none; height: var(--h); margin: 0 calc(var(--h) * .08) 0 calc(var(--h) * -.13); }
+    .wm b { display: inline-block; font-size: calc(var(--h) * 1.02); font-weight: 800; letter-spacing: -.01em; color: #fff; transform: skewX(-12.3deg); }
+    .side .logo { align-self: flex-start; padding: 6px 10px 12px; }
+    .side h2 { margin: 18px 10px 5px; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .side nav a { position: relative; display: block; padding: 7px 10px; border-radius: 9px; font-size: 14.5px; color: var(--text); transition: background .2s, color .2s; }
+    .side nav a:hover { background: rgba(255,255,255,.045); }
+    .side nav a.on { background: var(--pink-a); color: var(--pink); font-weight: 600; }
+    .side nav a.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--pink); }
+    .side .s-foot { margin-top: auto; padding: 14px 10px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+    .side .s-foot a { transition: color .2s; }
+    .side .s-foot a:hover { color: var(--pink); }
+    .side .s-foot small { flex-basis: 100%; font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+    .topbar, .scrim { display: none; }
+
+    /* ---------- shared ---------- */
+    main, footer { position: relative; z-index: 2; margin-left: var(--side); }
+    .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform .3s var(--ease), background .25s, border-color .25s, box-shadow .3s, color .25s; }
+    .btn svg { width: 17px; height: 17px; flex: none; }
+    .btn-primary { border: 1px solid var(--pink); color: var(--text); background: rgba(255,183,215,.04); }
+    .btn-ghost { border: 1px solid var(--line-2); color: var(--text); background: rgba(11,10,15,.4); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.05); transform: translateY(-2px); }
+    .btn-primary:hover { background: var(--pink-a); border-color: var(--pink-2); color: #fff; transform: translateY(-2px); }
+    .btn-sm { height: 38px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    /* ---------- page head ---------- */
+    .page { padding: 48px 0 80px; }
+    .crumb { font-size: 13px; color: var(--muted); }
+    .crumb a { color: var(--text); transition: color .2s; }
+    .crumb a:hover { color: var(--pink); }
+    .crumb span { margin: 0 7px; opacity: .6; }
+    .page h1 { margin-top: 8px; font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+    .page h1 em { font-style: normal; color: var(--pink); }
+    .lede { margin-top: 10px; max-width: 640px; color: #d6cfdc; font-size: 16.5px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+
+    /* ---------- the showcase: tabs, a big screen, thumbnails ---------- */
+    .pv-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 24px; }
+    .pv-tabs [role="tab"] { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: rgba(11,10,15,.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; color: var(--muted); transition: color .25s, border-color .25s, background .25s, transform .3s var(--ease), box-shadow .3s; }
+    .pv-tabs [role="tab"]:hover { color: var(--text); border-color: rgba(255,255,255,.25); transform: translateY(-2px); }
+    .pv-tabs [role="tab"][aria-selected="true"] { color: #2a1220; background: var(--pink); border-color: var(--pink); box-shadow: 0 8px 26px -8px rgba(255,183,215,.7); }
+    .pv { margin-top: 14px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; align-items: start; background: rgba(19,17,25,.74); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); box-shadow: 0 40px 100px -40px rgba(0,0,0,.85); }
+    .screen-bar { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+    .screen-bar .dots { display: flex; gap: 5px; flex: none; }
+    .screen-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.14); }
+    .screen-bar .dots i:first-child { background: var(--pink); }
+    .screen-bar .lbl { color: var(--pink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .screen-bar .count { margin-left: auto; white-space: nowrap; }
+    .sbtn { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); display: grid; place-items: center; color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+    .sbtn:hover { color: var(--pink); border-color: var(--pink-b); }
+    .sbtn[aria-pressed="true"] { color: #2a1220; background: var(--pink); border-color: var(--pink); }
+    .sbtn svg { width: 14px; height: 14px; }
+    .stack { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #0d0c12; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -40px rgba(0,0,0,.9); cursor: zoom-in; }
+    .stack > figure { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); clip-path: inset(0 0 0 100%); transition: opacity .7s var(--ease), transform 1.2s var(--ease), clip-path .9s var(--ease); }
+    .stack > figure.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); z-index: 2; }
+    .stack > figure.was { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(.98); transition: none; z-index: 1; }
+    .stack img { width: 100%; height: 100%; object-fit: cover; }
+    .stack figure.sky.on img { animation: kenburns 14s ease-in-out infinite alternate; }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+    .arrow { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(11,10,15,.6); border: 1px solid var(--line-2); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s, background .25s, color .25s, transform .3s var(--ease); }
+    .arrow svg { width: 18px; height: 18px; }
+    .arrow.prev { left: 12px; } .arrow.next { right: 12px; }
+    .stack:hover .arrow, .arrow:focus-visible { opacity: 1; }
+    .arrow:hover { background: var(--pink); color: #2a1220; transform: scale(1.06); }
+    @media (hover: none) { .arrow { opacity: 1; } }
+    .screen-foot { display: flex; align-items: center; gap: 14px; padding: 12px 4px 2px; }
+    .screen-foot .cap { flex: 1; min-height: 1.6em; color: var(--muted); font-size: 14px; }
+    .bars { display: flex; gap: 4px; flex: none; }
+    .bars i { width: 14px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.14); transition: background .4s, width .4s var(--ease); }
+    .bars i.on { background: var(--pink); width: 28px; }
+    .pv-side [role="tabpanel"][hidden] { display: none; }
+    .pv-side [role="tabpanel"] > * { animation: sidein .6s var(--ease) both; }
+    .pv-side [role="tabpanel"] > :nth-child(2) { animation-delay: .06s; }
+    .pv-side [role="tabpanel"] > :nth-child(3) { animation-delay: .12s; }
+    .pv-side [role="tabpanel"] > :nth-child(4) { animation-delay: .18s; }
+    .pv-side [role="tabpanel"] > :nth-child(5) { animation-delay: .24s; }
+    @keyframes sidein { from { opacity: 0; transform: translateY(12px); } }
+    .pv-side .k { display: block; font-size: 54px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,183,215,.8); }
+    .pv-side h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 8px; }
+    .pv-side p { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+    .pv-side .go { display: inline-block; margin-top: 10px; color: var(--pink); font-weight: 600; font-size: 14px; }
+    .pv-side .go:hover { color: var(--pink-2); }
+    kbd { font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: rgba(255,255,255,.05); color: var(--text); }
+    .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-family: var(--mono); font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: #ddd6e4; background: rgba(255,255,255,.03); }
+    .thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
+    .thumbs button { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 16 / 9; opacity: .6; transition: opacity .25s, border-color .25s, transform .3s var(--ease); }
+    .thumbs button img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .thumbs button:hover { opacity: .95; transform: translateY(-2px); }
+    .thumbs button:hover img { transform: scale(1.08); }
+    .thumbs button span { position: absolute; left: 6px; bottom: 4px; font-family: var(--mono); font-size: 11px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+    .thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 20px -6px var(--pink); }
+    .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 14px; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+    .note kbd { font-size: 11px; }
+    .sc-cta { margin-top: 40px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: rgba(19,17,25,.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .sc-cta h2 { font-size: 20px; font-weight: 700; }
+    .sc-cta p { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+    .sc-cta .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ---------- full-size viewer ---------- */
+    dialog.lb { position: fixed; inset: 0; margin: auto; width: min(1200px, 100% - 32px); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line-2); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.8); }
+    dialog.lb::backdrop { background: rgba(6,5,9,.82); backdrop-filter: blur(6px); }
+    dialog.lb[open] { animation: lbin .35s var(--ease); }
+    @keyframes lbin { from { opacity: 0; transform: scale(.97); } }
+    .lb img { width: 100%; max-height: calc(100vh - 120px); object-fit: contain; background: #000; }
+    .lb .bar { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+    .lb .bar p { flex: 1; font-size: 14px; color: var(--muted); }
+    .lb .bar b { color: var(--text); font-weight: 600; margin-right: 8px; }
+    .lb .bar button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); display: grid; place-items: center; }
+    .lb .bar button:hover { border-color: var(--pink-b); color: var(--pink); }
+    .lb .bar svg { width: 16px; height: 16px; }
+
+    /* ---------- footer (shared) ---------- */
+    footer { border-top: 1px solid var(--line); background: rgba(11,10,15,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .fcols { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 28px; padding: 44px 0 28px; }
+    .fcols .wm { --h: 20px; }
+    .fcols p { color: var(--muted); font-size: 13.5px; margin-top: 12px; max-width: 260px; }
+    .fcols h2 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text); margin-bottom: 12px; }
+    .fcols li + li { margin-top: 7px; }
+    .fcols a { color: var(--muted); font-size: 14px; transition: color .2s; }
+    .fcols a:hover { color: var(--pink); }
+    .fbot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 0 26px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12.5px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1000px) {
+      main, footer { margin-left: 0; }
+      .side { transform: translateX(-100%); transition: transform .35s var(--ease); width: min(280px, 84vw); }
+      body.nav-open .side { transform: none; }
+      .scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(6,5,9,.6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
+      body.nav-open .scrim { opacity: 1; visibility: visible; transition: opacity .3s; }
+      .topbar { display: flex; position: sticky; top: 0; z-index: 30; align-items: center; gap: 10px; height: 60px; padding: 0 16px; background: rgba(11,10,15,.86); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      .topbar .logo { --h: 21px; }
+      .topbar .btn { margin-left: auto; }
+      .burger { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); display: grid; place-items: center; }
+      .burger svg { width: 18px; height: 18px; }
+      .pv { grid-template-columns: minmax(0, 1fr); }
+      .pv-side .k { display: none; }
+      .thumbs { grid-template-columns: repeat(4, 1fr); }
+      .fcols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .page { padding-top: 32px; }
+      .pv { padding: 10px; }
+      .pv-tabs [role="tab"] { padding: 8px 12px; }
+      .screen-bar .dots { display: none; }
+      .thumbs { grid-template-columns: repeat(2, 1fr); }
+      .screen-foot { flex-wrap: wrap; }
+      .topbar .btn span { display: none; }
+    }
+    @media (max-width: 460px) { .fcols { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+      .reveal { opacity: 1; transform: none; }
+      .stack > figure { transform: none; }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="world" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="burger" id="burger" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a href="index.html" class="logo wm" aria-label="Rain Client home"><img src="assets/img/rain-logo-600.png" alt="" width="600" height="222"><b aria-hidden="true">CLIENT</b></a>
+    <a class="btn btn-primary btn-sm" href="download.html" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
+  </header>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="side" id="side" aria-label="Site">
+    <a href="index.html" class="logo wm" aria-label="Rain Client home"><img src="assets/img/rain-logo-600.png" alt="" width="600" height="222"><b aria-hidden="true">CLIENT</b></a>
+    <nav aria-label="Main">
+      <h2>Explore</h2>
+      <a href="index.html#top">Home</a>
+      <a href="index.html#modules-do">Features</a>
+      <a href="showcase.html" class="on" aria-current="page">Showcase</a>
+      <a href="index.html#menu">Try the menu</a>
+      <a href="index.html#modules">Modules</a>
+      <h2>Get Rain</h2>
+      <a href="download.html">Download</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#setup">Setup</a>
+      <h2>Community</h2>
+      <a href="https://discord.gg/gy9cV5q3xu" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.tiktok.com/@rainclientmc" target="_blank" rel="noopener">TikTok</a>
+      <a href="index.html#faq">FAQ</a>
+      <h2>Legal</h2>
+      <a href="eula.html">EULA</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div class="s-foot">
+      <a href="download.html">Download</a>
+      <a href="https://discord.gg/gy9cV5q3xu" target="_blank" rel="noopener">Discord</a>
+      <small>v1.0.0 &middot; Fabric 1.21.11</small>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="wrap page">
+      <header class="reveal">
+        <p class="crumb"><a href="index.html">Rain</a><span aria-hidden="true">/</span>Showcase</p>
+        <h1>Showcase<em>.</em></h1>
+        <p class="lede">Real screenshots of Rain Client in Minecraft 1.21.11. Pick a topic, then a shot, and the background follows what you pick.</p>
+      </header>
+
+      <div class="pv-tabs reveal" role="tablist" aria-label="Showcase topics" id="pvTabs">
+        <button type="button" role="tab" id="tab-menu" data-tab="menu" aria-controls="panel-menu" aria-selected="true">Menu</button>
+        <button type="button" role="tab" id="tab-hud" data-tab="hud" aria-controls="panel-hud" aria-selected="false" tabindex="-1">HUD</button>
+        <button type="button" role="tab" id="tab-skies" data-tab="skies" aria-controls="panel-skies" aria-selected="false" tabindex="-1">Skies</button>
+        <button type="button" role="tab" id="tab-cosmetics" data-tab="cosmetics" aria-controls="panel-cosmetics" aria-selected="false" tabindex="-1">Cosmetics</button>
+        <button type="button" role="tab" id="tab-knives" data-tab="knives" aria-controls="panel-knives" aria-selected="false" tabindex="-1">Knives</button>
+        <button type="button" role="tab" id="tab-cars" data-tab="cars" aria-controls="panel-cars" aria-selected="false" tabindex="-1">Cars</button>
+        <button type="button" role="tab" id="tab-emotes" data-tab="emotes" aria-controls="panel-emotes" aria-selected="false" tabindex="-1">Emotes</button>
+      </div>
+
+      <div class="card pv reveal" id="pv">
+        <div class="screen">
+          <div class="screen-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="lbl" id="pvLbl" aria-hidden="true">Menu &middot; Panel</span>
+            <span class="count" id="pvCount" aria-hidden="true">01 / 17</span>
+            <button type="button" class="sbtn" id="pvPlay" aria-pressed="false" aria-label="Slideshow" title="Slideshow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <button type="button" class="sbtn" id="pvFull" aria-label="View full size" title="Full size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+          </div>
+          <div class="stack" id="pvStack">
+            <figure class="on" data-key="ui-panel" data-tab="menu" data-lbl="Menu · Panel" data-cap="The Panel menu, open on Visuals." data-full="assets/img/ui-panel.jpg"><img src="assets/img/ui-panel.jpg" srcset="assets/img/ui-panel-800.jpg 800w, assets/img/ui-panel.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" decoding="async" alt="The Rain menu in the Panel layout, open on Visuals: tabs across the top, a category sidebar with search on the left, and two columns of modules, each with a Bind button and a switch."></figure>
+            <figure data-key="ui-dropdown" data-tab="menu" data-lbl="Menu · Dropdown" data-cap="The Dropdown menu: every category in its own column." data-full="assets/img/ui-dropdown.jpg" aria-hidden="true"><img src="assets/img/ui-dropdown.jpg" srcset="assets/img/ui-dropdown-800.jpg 800w, assets/img/ui-dropdown.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Rain Dropdown menu: a column for each category, a Client column with ten themes, a Profiles column, and a dock with Profiles, HUD Editor, Cosmetics, Waypoints, Themes and Settings."></figure>
+            <figure data-key="title" data-tab="menu" data-lbl="Menu · Title screen" data-cap="The Rain title screen." data-full="assets/img/title.jpg" aria-hidden="true"><img src="assets/img/title.jpg" srcset="assets/img/title-800.jpg 800w, assets/img/title.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Rain Client title screen: the pink Rain logo above the Singleplayer, Multiplayer, Minecraft Settings, Rain Client and Quit Game buttons, with the player's skin on the right and pink rain falling."></figure>
+            <figure data-key="ui-accounts" data-tab="menu" data-lbl="Menu · Accounts" data-cap="Accounts: keep your accounts in one place." data-full="assets/img/ui-accounts.jpg" aria-hidden="true"><img src="assets/img/ui-accounts.jpg" srcset="assets/img/ui-accounts-800.jpg 800w, assets/img/ui-accounts.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Accounts screen with two saved accounts, one active, and an Add account button."></figure>
+            <figure data-key="hud" data-tab="hud" data-lbl="HUD · Status Bars" data-cap="The HUD with Status Bars in the Rain style." data-full="assets/img/hud.jpg" aria-hidden="true"><img src="assets/img/hud.jpg" srcset="assets/img/hud-800.jpg 800w, assets/img/hud.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="First-person view under a pink and lilac sky with the Rain HUD: watermark and compass at the top, the arraylist, an effects list, keystrokes, armor durability and pink Rain-style hearts and drumsticks above the hotbar."></figure>
+            <figure data-key="ui-region" data-tab="hud" data-lbl="HUD · Region map" data-cap="The Region Map: DonutSMP's grid with your position." data-full="assets/img/ui-region.jpg" aria-hidden="true"><img src="assets/img/ui-region.jpg" srcset="assets/img/ui-region-800.jpg 800w, assets/img/ui-region.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Region Map on the HUD: a nine by nine grid of numbered DonutSMP regions colored by area, with an arrow on region 41, NA East, and the position 12, -30."></figure>
+            <figure class="sky" data-key="sky-aurora" data-tab="skies" data-lbl="Skies · Aurora" data-cap="Aurora." data-full="assets/img/sky-aurora.jpg" aria-hidden="true"><img src="assets/img/sky-aurora.jpg" srcset="assets/img/sky-aurora-800.jpg 800w, assets/img/sky-aurora.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Aurora skybox: a green and violet aurora across a starry night sky above a dark grass plain."></figure>
+            <figure class="sky" data-key="sky-galaxy" data-tab="skies" data-lbl="Skies · Galaxy" data-cap="Galaxy." data-full="assets/img/sky-galaxy.jpg" aria-hidden="true"><img src="assets/img/sky-galaxy.jpg" srcset="assets/img/sky-galaxy-800.jpg 800w, assets/img/sky-galaxy.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Galaxy skybox: a ringed purple planet in front of a bright band of the Milky Way and a field of stars."></figure>
+            <figure class="sky" data-key="sky-nebula" data-tab="skies" data-lbl="Skies · Nebula" data-cap="Nebula." data-full="assets/img/sky-nebula.jpg" aria-hidden="true"><img src="assets/img/sky-nebula.jpg" srcset="assets/img/sky-nebula-800.jpg 800w, assets/img/sky-nebula.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Nebula skybox: soft violet clouds of gas sweeping across a dark starry sky."></figure>
+            <figure class="sky" data-key="sky-energy" data-tab="skies" data-lbl="Skies · Energy" data-cap="Energy, in pink." data-full="assets/img/sky-energy.jpg" aria-hidden="true"><img src="assets/img/sky-energy.jpg" srcset="assets/img/sky-energy-800.jpg 800w, assets/img/sky-energy.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The pink Energy skybox: bright pink strands of plasma filling the whole sky."></figure>
+            <figure data-key="ui-cosmetics" data-tab="cosmetics" data-lbl="Cosmetics · Wardrobe" data-cap="The Cosmetics screen: outfits and wearables." data-full="assets/img/ui-cosmetics.jpg" aria-hidden="true"><img src="assets/img/ui-cosmetics.jpg" srcset="assets/img/ui-cosmetics-800.jpg 800w, assets/img/ui-cosmetics.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Cosmetics screen: a player preview on the left and, on the right, outfits such as Seraph, Cosmos, Fallen, Phoenix, Gold and Fairy above a grid of wearables like Halo, Rain Cloud, Aura, Orbiters, Horns and Hood."></figure>
+            <figure data-key="cosmetics-seraph" data-tab="cosmetics" data-lbl="Cosmetics · Angel" data-cap="Angel wings and a halo." data-full="assets/img/cosmetics-seraph.jpg" aria-hidden="true"><img src="assets/img/cosmetics-seraph.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A player in diamond and netherite armor seen from the front, with large white angel wings and a glowing halo, under a pink sunset sky."></figure>
+            <figure data-key="cosmetics-dragon" data-tab="cosmetics" data-lbl="Cosmetics · Dragon" data-cap="Dragon wings, from behind." data-full="assets/img/cosmetics-dragon.jpg" aria-hidden="true"><img src="assets/img/cosmetics-dragon.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A player in diamond armor seen from behind, wearing black bat-like dragon wings with grey bones, under a pink sunset sky."></figure>
+            <figure data-key="ui-skin" data-tab="cosmetics" data-lbl="Cosmetics · Skin &amp; Cape" data-cap="Skin &amp; Cape: try any skin and pick an animated Rain cape." data-full="assets/img/ui-skin.jpg" aria-hidden="true"><img src="assets/img/ui-skin.jpg" srcset="assets/img/ui-skin-800.jpg 800w, assets/img/ui-skin.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="The Skin and Cape screen: a player preview, a skin field with Apply and Import PNG, and animated Rain capes such as Rain, Galaxy, Neon, Sakura, Aurora, Fire, Storm and Snow."></figure>
+            <figure data-key="knife-karambit" data-tab="knives" data-lbl="Knives · Karambit" data-cap="A karambit with the Fade finish, mid-inspect." data-full="assets/img/knife-karambit.jpg" aria-hidden="true"><img src="assets/img/knife-karambit.jpg" srcset="assets/img/knife-karambit-800.jpg 800w, assets/img/knife-karambit.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="First-person view of a curved karambit knife with a pink, purple and gold fade on the blade, held up mid-inspect against a pink sunset sky."></figure>
+            <figure data-key="cars" data-tab="cars" data-lbl="Cars" data-cap="Two of the car models." data-full="assets/img/cars.jpg" aria-hidden="true"><img src="assets/img/cars.jpg" srcset="assets/img/cars-800.jpg 800w, assets/img/cars.jpg 1600w" sizes="(max-width: 1000px) 100vw, 800px" width="1600" height="900" loading="lazy" decoding="async" alt="Two blocky sports cars on a grass plain seen from behind: a blue one with a red light bar and a lime green one with a large rear wing and red tail lights."></figure>
+            <figure data-key="emote-crypto" data-tab="emotes" data-lbl="Emotes · Crypto Mining" data-cap="The Crypto Mining emote." data-full="assets/img/emote-crypto.jpg" aria-hidden="true"><img src="assets/img/emote-crypto.jpg" width="800" height="450" loading="lazy" decoding="async" alt="A player sitting in a white gaming chair at a white desk with two monitors and a PC tower, during the Crypto Mining emote, on a grass plain at sunset."></figure>
+            <button type="button" class="arrow prev" id="pvPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" class="arrow next" id="pvNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="screen-foot"><p class="cap" id="pvCap" aria-live="polite">The Panel menu, open on Visuals.</p><span class="bars" id="pvBars" aria-hidden="true"></span></div>
+        </div>
+
+        <div class="pv-side">
+          <div role="tabpanel" id="panel-menu" aria-labelledby="tab-menu">
+            <span class="k" aria-hidden="true">01</span>
+            <h2>Two layouts, one menu</h2>
+            <p>Press <kbd>Right Shift</kbd> in game, or click Rain Client on the title screen. The Panel has search, stars and key binds; Dropdown puts every category in its own column.</p>
+            <div class="thumbs" role="group" aria-label="Choose a menu screenshot">
+              <button type="button" aria-pressed="true" data-key="ui-panel"><img src="assets/img/ui-panel-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Panel</span></button>
+              <button type="button" aria-pressed="false" data-key="ui-dropdown"><img src="assets/img/ui-dropdown-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Dropdown</span></button>
+              <button type="button" aria-pressed="false" data-key="title"><img src="assets/img/title-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Title screen</span></button>
+              <button type="button" aria-pressed="false" data-key="ui-accounts"><img src="assets/img/ui-accounts-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Accounts</span></button>
+            </div>
+            <a class="go" href="index.html#menu">Try the menu in your browser <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div role="tabpanel" id="panel-hud" aria-labelledby="tab-hud" hidden>
+            <span class="k" aria-hidden="true">02</span>
+            <h2>A HUD you keep on</h2>
+            <p>Small, readable elements you drag, resize and snap anywhere in the HUD editor. Status Bars restyles your health, armor, hunger and XP, and the Region Map shows DonutSMP's grid with your position.</p>
+            <div class="chips"><span class="chip">Watermark</span><span class="chip">Arraylist</span><span class="chip">Keystrokes</span><span class="chip">Status Bars</span><span class="chip">Region Map</span><span class="chip">Potion HUD</span></div>
+            <div class="thumbs" role="group" aria-label="Choose a HUD screenshot">
+              <button type="button" aria-pressed="true" data-key="hud"><img src="assets/img/hud-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Status Bars</span></button>
+              <button type="button" aria-pressed="false" data-key="ui-region"><img src="assets/img/ui-region-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Region map</span></button>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-skies" aria-labelledby="tab-skies" hidden>
+            <span class="k" aria-hidden="true">03</span>
+            <h2>Skies that move</h2>
+            <p>Custom Sky swaps in clouds, sunsets, nebulas, galaxies and auroras, or your own image. Pick one and watch the page background follow.</p>
+            <div class="thumbs" role="group" aria-label="Choose a sky">
+              <button type="button" aria-pressed="true" data-key="sky-aurora"><img src="assets/img/sky-aurora-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Aurora</span></button>
+              <button type="button" aria-pressed="false" data-key="sky-galaxy"><img src="assets/img/sky-galaxy-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Galaxy</span></button>
+              <button type="button" aria-pressed="false" data-key="sky-nebula"><img src="assets/img/sky-nebula-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Nebula</span></button>
+              <button type="button" aria-pressed="false" data-key="sky-energy"><img src="assets/img/sky-energy-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Energy</span></button>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-cosmetics" aria-labelledby="tab-cosmetics" hidden>
+            <span class="k" aria-hidden="true">04</span>
+            <h2>Cosmetics, skins and capes</h2>
+            <p>Halos, wings, orbiters and whole outfits on your own player, any skin you like, and animated Rain capes. Only you see them.</p>
+            <div class="thumbs" role="group" aria-label="Choose a cosmetics screenshot">
+              <button type="button" aria-pressed="true" data-key="ui-cosmetics"><img src="assets/img/ui-cosmetics-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Wardrobe</span></button>
+              <button type="button" aria-pressed="false" data-key="cosmetics-seraph"><img src="assets/img/cosmetics-seraph.jpg" alt="" width="800" height="450" loading="lazy"><span>Angel</span></button>
+              <button type="button" aria-pressed="false" data-key="cosmetics-dragon"><img src="assets/img/cosmetics-dragon.jpg" alt="" width="800" height="450" loading="lazy"><span>Dragon</span></button>
+              <button type="button" aria-pressed="false" data-key="ui-skin"><img src="assets/img/ui-skin-800.jpg" alt="" width="800" height="450" loading="lazy"><span>Skin &amp; Cape</span></button>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-knives" aria-labelledby="tab-knives" hidden>
+            <span class="k" aria-hidden="true">05</span>
+            <h2>CS2-style knives</h2>
+            <p>Swords become 3D CS2-style knives with finishes, draw and inspect animations. Visual only.</p>
+            <div class="chips"><span class="chip">Fade</span><span class="chip">Doppler</span><span class="chip">Marble Fade</span></div>
+          </div>
+          <div role="tabpanel" id="panel-cars" aria-labelledby="tab-cars" hidden>
+            <span class="k" aria-hidden="true">06</span>
+            <h2>Cars</h2>
+            <p>Boats become supercars, and each wood type is a different car. Only you see it.</p>
+          </div>
+          <div role="tabpanel" id="panel-emotes" aria-labelledby="tab-emotes" hidden>
+            <span class="k" aria-hidden="true">07</span>
+            <h2>Emotes</h2>
+            <p>Hold <kbd>B</kbd> for the emote wheel and dance with your player. Only you see it.</p>
+            <div class="chips"><span class="chip">Money Spread</span><span class="chip">Crypto Mining</span><span class="chip">Maybach Bounce</span><span class="chip">Floss</span><span class="chip">Wave</span><span class="chip">Dab</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Every image is a real screenshot of Rain Client, only cropped or resized. Flip through with <kbd>&larr;</kbd> <kbd>&rarr;</kbd>, or click a shot to see it full size.</p>
+
+      <div class="card sc-cta reveal">
+        <div><h2>Want to try it?</h2><p>Click around a working copy of the menu, or get the download when it goes live.</p></div>
+        <div class="btns"><a class="btn btn-ghost" href="index.html#menu">Try the menu</a><a class="btn btn-primary" href="download.html">Download</a></div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="lb" id="lb" aria-label="Screenshot, full size">
+    <img id="lbImg" src="assets/img/ui-panel.jpg" alt="">
+    <div class="bar">
+      <p id="lbCap"></p>
+      <button type="button" id="lbPrev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" id="lbNext" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap fcols">
+      <div><h2>Client</h2><ul><li><a href="index.html#top">Home</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="index.html#modules">Modules</a></li><li><a href="download.html">Download</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="eula.html">EULA</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="https://discord.gg/gy9cV5q3xu" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.tiktok.com/@rainclientmc" target="_blank" rel="noopener">TikTok</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><span class="wm" role="img" aria-label="Rain Client"><img src="assets/img/rain-logo-600.png" alt="" width="600" height="222" loading="lazy"><b aria-hidden="true">CLIENT</b></span><p>A free Fabric client for Minecraft 1.21.11, made for DonutSMP.</p></div>
+    </div>
+    <div class="wrap fbot"><span>&copy; 2026 Rain Client.</span><span>Not affiliated with Mojang, Microsoft or any server.</span></div>
+  </footer>
+
+  <script>
+  (() => {
+    document.body.classList.remove('no-js');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const pad = n => String(n).padStart(2, '0');
+
+    /* ---------------- the blurred photo backdrop follows the shot you pick ---------------- */
+    const world = $('#world'), layers = {};
+    const ONLY800 = /^(cosmetics-seraph|cosmetics-dragon|emote-crypto)$/;
+    let worldKey = null;
+    function setWorld(key) {
+      if (!key || key === worldKey) return;
+      worldKey = key;
+      const fade = () => { if (worldKey === key) Object.entries(layers).forEach(([k, im]) => im.classList.toggle('on', k === key)); };
+      if (!layers[key]) {
+        const img = new Image(); img.alt = ''; img.decoding = 'async';
+        img.onload = () => requestAnimationFrame(fade);
+        img.src = `assets/img/${key}${ONLY800.test(key) ? '' : '-800'}.jpg`;
+        world.appendChild(img); layers[key] = img;
+      } else if (layers[key].complete) fade();
+    }
+
+    /* ---------------- showcase: tabs pick a topic, thumbnails and arrows pick a shot ---------------- */
+    const tabs = $$('#pvTabs [role="tab"]');
+    const panelOf = t => document.getElementById(t.getAttribute('aria-controls'));
+    const figs = $$('#pvStack > figure'), keys = figs.map(f => f.dataset.key);
+    const bars = $('#pvBars'); tabs.forEach(() => bars.appendChild(document.createElement('i')));
+    const lastInTab = {};
+    const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+    let cur = 0;
+    function fillLb() {
+      const f = figs[cur];
+      lbImg.src = f.dataset.full; lbImg.alt = f.querySelector('img').alt;
+      lbCap.innerHTML = `<b>${esc(f.dataset.lbl)}</b>${esc(f.dataset.cap)}`;
+    }
+    function show(i, opts = {}) {
+      i = (i + figs.length) % figs.length;
+      const next = figs[i], prev = figs[cur];
+      if (i !== cur) {
+        figs.forEach(f => { f.classList.remove('was'); f.classList.toggle('on', f === next); f.setAttribute('aria-hidden', String(f !== next)); });
+        prev.classList.add('was');
+        setTimeout(() => { if (!prev.classList.contains('on')) prev.classList.remove('was'); }, 950);
+        cur = i;
+      }
+      const tab = next.dataset.tab; lastInTab[tab] = next.dataset.key;
+      const ti = tabs.findIndex(t => t.dataset.tab === tab);
+      tabs.forEach((t, k) => { const on = k === ti; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panelOf(t).hidden = !on; });
+      panelOf(tabs[ti]).querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === next.dataset.key)));
+      $('#pvLbl').textContent = next.dataset.lbl;
+      $('#pvCount').textContent = `${pad(i + 1)} / ${pad(figs.length)}`;
+      $('#pvCap').textContent = next.dataset.cap;
+      [...bars.children].forEach((b, k) => b.classList.toggle('on', k === ti));
+      setWorld(next.dataset.key);
+      if (opts.focusTab) tabs[ti].focus();
+      if (!opts.keepHash && history.replaceState) history.replaceState(null, '', '#' + tab);
+      if (lb.open) fillLb();
+    }
+    function showTab(k, focus) {
+      const tab = tabs[k].dataset.tab;
+      const key = lastInTab[tab] || figs.find(f => f.dataset.tab === tab).dataset.key;
+      show(keys.indexOf(key), { focusTab: focus });
+    }
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => { stop(); showTab(k); });
+      t.addEventListener('keydown', e => {
+        let j = null;
+        if (e.key === 'ArrowRight') j = (k + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (k - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); stop(); showTab(j, true); }
+      });
+    });
+    $$('.pv-side .thumbs button').forEach(b => b.addEventListener('click', () => { stop(); show(keys.indexOf(b.dataset.key)); }));
+    $('#pvPrev').addEventListener('click', e => { e.stopPropagation(); stop(); show(cur - 1); });
+    $('#pvNext').addEventListener('click', e => { e.stopPropagation(); stop(); show(cur + 1); });
+
+    /* full-size viewer */
+    function openLb() { stop(); fillLb(); if (!lb.open) lb.showModal(); }
+    $('#pvFull').addEventListener('click', openLb);
+    $('#pvStack').addEventListener('click', e => { if (!e.target.closest('.arrow')) openLb(); });
+    $('#lbPrev').addEventListener('click', () => show(cur - 1));
+    $('#lbNext').addEventListener('click', () => show(cur + 1));
+    $('#lbClose').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); } });
+
+    /* arrow keys flip through every shot (not while typing, in the viewer or on the tabs, which have their own keys) */
+    const pv = $('#pv');
+    addEventListener('keydown', e => {
+      if (lb.open || document.body.classList.contains('nav-open') || e.altKey || e.ctrlKey || e.metaKey) return;
+      const a = document.activeElement;
+      if (a && a !== document.body && !pv.contains(a)) return;
+      if (a && a.getAttribute('role') === 'tab') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); show(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); show(cur - 1); }
+    });
+
+    /* slideshow: off until you press play; any manual step pauses it */
+    const playBtn = $('#pvPlay');
+    const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    let timer = null;
+    function play() { if (timer) return; playBtn.setAttribute('aria-pressed', 'true'); playBtn.innerHTML = PAUSE; timer = setInterval(() => { if (!document.hidden && !lb.open) show(cur + 1); }, 4200); }
+    function stop() { if (!timer) return; clearInterval(timer); timer = null; playBtn.setAttribute('aria-pressed', 'false'); playBtn.innerHTML = PLAY; }
+    playBtn.addEventListener('click', () => { if (timer) stop(); else { play(); show(cur + 1); } });
+
+    /* open a topic or a shot straight from the address, e.g. showcase.html#cosmetics */
+    const h = decodeURIComponent(location.hash.slice(1));
+    let start = keys.indexOf(h);
+    if (start < 0) start = Math.max(0, figs.findIndex(f => f.dataset.tab === h));
+    show(start, { keepHash: true });
+
+    /* ---------------- sidebar drawer, reveals ---------------- */
+    const burger = $('#burger');
+    const setNav = o => { document.body.classList.toggle('nav-open', o); burger.setAttribute('aria-expanded', o); };
+    burger.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+    $('#scrim').addEventListener('click', () => setNav(false));
+    $$('.side nav a').forEach(a => a.addEventListener('click', () => setNav(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); burger.focus(); } });
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+      $$('.reveal').forEach(r => io.observe(r));
+    } else $$('.reveal').forEach(r => r.classList.add('in'));
+
+    /* ---------------- soft pink rain over the photo ---------------- */
+    const cv = $('#rain'), g = cv.getContext('2d');
+    let W = 0, H = 0, drops = [], t0 = performance.now(), running = false;
+    const newDrop = any => { const z = Math.random(); return { x: Math.random() * (W + 160) - 80, y: any ? Math.random() * H : -30 - Math.random() * 80, z, l: 10 + z * 20, v: 480 + z * 680, a: 0.05 + z * 0.22 }; };
+    function resize() {
+      const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drops = Array.from({ length: Math.round(Math.min(130, W * H / 10500)) }, () => newDrop(true));
+      if (!running) draw(performance.now(), true);
+    }
+    function draw(now, still) {
+      const dt = still ? 0 : Math.min(0.05, (now - t0) / 1000); t0 = now;
+      g.clearRect(0, 0, W, H); g.lineCap = 'round';
+      for (const d of drops) {
+        d.y += d.v * dt; d.x -= d.v * dt * 0.1;
+        if (d.y > H + 20 || d.x < -40) Object.assign(d, newDrop(false));
+        g.strokeStyle = `rgba(255,183,215,${d.a})`; g.lineWidth = 0.6 + d.z * 0.9;
+        g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x + d.l * 0.1, d.y - d.l); g.stroke();
+      }
+    }
+    function loop(now) { if (!running) return; draw(now); requestAnimationFrame(loop); }
+    function update() { const want = !reduce && !document.hidden; if (want && !running) { running = true; t0 = performance.now(); requestAnimationFrame(loop); } else if (!want) running = false; }
+    addEventListener('resize', resize); resize();
+    document.addEventListener('visibilitychange', update); update();
+  })();
+  </script>
+</body>
+</html>
